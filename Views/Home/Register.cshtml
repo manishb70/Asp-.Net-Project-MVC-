@@ -1,0 +1,396 @@
+﻿@{
+    ViewData["Title"] = "Student Registration";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <div class="card-header bg-primary text-white p-4">
+
+                    <h2 class="mb-1">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        Student Registration
+                    </h2>
+
+                    <p class="mb-0 opacity-75">
+                        Fill in the details below to register a student.
+                    </p>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form id="studentForm">
+
+                        <div class="row g-4">
+
+                            <!-- Full Name -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Full Name
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-person-fill"></i>
+                                    </span>
+
+                                    <input type="text"
+                                           id="FullName"
+                                           class="form-control"
+                                           placeholder="Enter Full Name">
+
+                                </div>
+
+                            </div>
+
+                            <!-- Email -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Email
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-envelope-fill"></i>
+                                    </span>
+
+                                    <input type="email"
+                                           id="Email"
+                                           class="form-control"
+                                           placeholder="Enter Email">
+
+                                </div>
+
+                            </div>
+
+                            <!-- Password -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Password
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-lock-fill"></i>
+                                    </span>
+
+                                    <input type="password"
+                                           id="Password"
+                                           class="form-control"
+                                           placeholder="Password">
+
+                                </div>
+
+                            </div>
+
+                            <!-- Phone -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Phone Number
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </span>
+
+                                    <input type="text"
+                                           id="Phone"
+                                           class="form-control"
+                                           placeholder="Phone Number">
+
+                                </div>
+
+                            </div>
+
+                            <!-- Gender -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Gender
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-gender-ambiguous"></i>
+                                    </span>
+
+                                    <select id="Gender" class="form-select">
+
+                                        <option selected disabled>Select Gender</option>
+
+                                        <option>Male</option>
+
+                                        <option>Female</option>
+
+                                        <option>Other</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Course -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Course
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-book-fill"></i>
+                                    </span>
+
+                                    <select id="Course" class="form-select">
+
+                                        <option selected disabled>Select Course</option>
+
+                                        <option>BCA</option>
+
+                                        <option>MCA</option>
+
+                                        <option>B.Tech</option>
+
+                                        <option>M.Tech</option>
+
+                                        <option>B.Sc</option>
+
+                                        <option>M.Sc</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- DOB -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Date of Birth
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-calendar-date-fill"></i>
+                                    </span>
+
+                                    <input type="date"
+                                           id="DOB"
+                                           class="form-control">
+
+                                </div>
+
+                            </div>
+
+                            <!-- Status -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Status
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                    </span>
+
+                                    <select id="IsActive" class="form-select">
+
+                                        <option value="true">Active</option>
+
+                                        <option value="false">Inactive</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Address -->
+
+                            <div class="col-12">
+
+                                <label class="form-label fw-semibold">
+                                    Address
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </span>
+
+                                    <textarea id="Address"
+                                              class="form-control"
+                                              rows="4"
+                                              placeholder="Enter Complete Address"></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-5">
+
+                        <div class="d-flex justify-content-end gap-3">
+
+                            <button type="reset"
+                                    class="btn btn-outline-secondary px-4">
+
+                                <i class="bi bi-arrow-counterclockwise"></i>
+
+                                Reset
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary px-5">
+
+                                <i class="bi bi-person-plus-fill"></i>
+
+                                Register Student
+
+                            </button>
+
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    
+
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#studentForm").submit(function(e) {
+
+                e.preventDefault();
+
+                var student = {
+
+                    fullName: $("#FullName").val(),
+                    email: $("#Email").val(),
+                    password: $("#Password").val(),
+                    phone: $("#Phone").val(),
+                    gender: $("#Gender").val(),
+                    course: $("#Course").val(),
+                    dob: $("#DOB").val(),
+                    address: $("#Address").val()
+
+                };
+
+                $.ajax({
+
+                    url: "/api/student",
+
+                    type: "POST",
+
+                    contentType: "application/json",
+
+                    data: JSON.stringify(student),
+
+                    beforeSend: function() {
+
+                        $("button[type='submit']")
+                            .prop("disabled", true)
+                            .html('<span class="spinner-border spinner-border-sm"></span> Registering...');
+
+                    },
+
+                    success: function(response) {
+
+                        $("#studentForm")[0].reset();
+
+                        Swal.fire({
+
+                            icon: "success",
+                            title: "Registration Successful",
+                            text: "Student has been registered successfully.",
+                            confirmButtonColor: "#0d6efd",
+                            confirmButtonText: "Go to Login"
+
+                        }).then((result) => {
+
+                            if (result.isConfirmed) {
+
+                                window.location.href = "/Home/Login";
+
+                            }
+
+                        });
+
+                    },
+
+                    error: function(xhr) {
+
+                        Swal.fire({
+
+                            icon: "error",
+                            title: "Registration Failed",
+                            text: xhr.responseText || "Something went wrong."
+
+                        });
+
+                    },
+
+                    complete: function() {
+
+                        $("button[type='submit']")
+                            .prop("disabled", false)
+                            .html('<i class="bi bi-person-plus-fill"></i> Register Student');
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}

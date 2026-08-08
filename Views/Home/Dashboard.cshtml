@@ -1,0 +1,427 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <img id="profileImage"
+                         src="https://ui-avatars.com/api/?name=Student&background=0d6efd&color=fff&size=150"
+                         class="rounded-circle mb-3" />
+
+                    <h3 id="fullName"></h3>
+
+                    <span class="badge bg-success mb-3">
+                        Student
+                    </span>
+
+                    <hr />
+
+                    <button id="btnEditProfile" class="btn btn-primary w-100 mb-2">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Profile
+
+                    </button>
+
+                    <a asp-controller="Home"
+                       asp-action="Logout"
+                       class="btn btn-danger w-100">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4 class="mb-0">
+                        Student Information
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="200">Student ID</th>
+                            <td id="studentId"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td id="email"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td id="phone"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Gender</th>
+                            <td id="gender"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Course</th>
+                            <td id="course"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Date of Birth</th>
+                            <td id="dob"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Address</th>
+                            <td id="address"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Status</th>
+                            <td>
+                                <span id="status" class="badge"></span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Created At</th>
+                            <td id="createdAt"></td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal fade"
+     id="editProfileModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    Edit Profile
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="editProfileForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Full Name</label>
+
+                            <input type="text"
+                                   id="editFullName"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Email</label>
+
+                            <input type="email"
+                                   id="editEmail"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Phone</label>
+
+                            <input type="text"
+                                   id="editPhone"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Gender</label>
+
+                            <select id="editGender"
+                                    class="form-select">
+
+                                <option>Male</option>
+                                <option>Female</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Course</label>
+
+                            <input type="text"
+                                   id="editCourse"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label>Date Of Birth</label>
+
+                            <input type="date"
+                                   id="editDOB"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="col-12 mb-3">
+
+                            <label>Address</label>
+
+                            <textarea id="editAddress"
+                                      class="form-control"
+                                      rows="3"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary"
+                        id="btnUpdateProfile">
+
+                    Update Profile
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts{
+
+    <script>
+
+        $(document).ready(function() {
+
+            loadProfile();
+
+            // Open Edit Modal
+            $("#btnEditProfile").click(function() {
+
+                $.ajax({
+
+                    url: "/api/profile/edit",
+                    type: "GET",
+
+                    success: function(student) {
+
+                        $("#editFullName").val(student.fullName);
+                        $("#editEmail").val(student.email);
+                        $("#editPhone").val(student.phone);
+                        $("#editGender").val(student.gender);
+                        $("#editCourse").val(student.course);
+                        $("#editDOB").val(student.dob.substring(0, 10));
+                        $("#editAddress").val(student.address);
+
+                        $("#editProfileModal").modal("show");
+
+                    },
+
+                    error: function() {
+
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: "Unable to load profile."
+                        });
+
+                    }
+
+                });
+
+            });
+
+            // Update Profile
+            $("#btnUpdateProfile").click(function() {
+
+                var student = {
+
+                    fullName: $("#editFullName").val(),
+                    email: $("#editEmail").val(),
+                    phone: $("#editPhone").val(),
+                    gender: $("#editGender").val(),
+                    course: $("#editCourse").val(),
+                    dob: $("#editDOB").val(),
+                    address: $("#editAddress").val(),
+                    password: ""
+
+                };
+
+                $.ajax({
+
+                    url: "/api/profile",
+                    type: "PUT",
+                    contentType: "application/json",
+                    data: JSON.stringify(student),
+
+                    success: function(response) {
+
+                        Swal.fire({
+
+                            icon: "success",
+                            title: "Success",
+                            text: response.message
+
+                        });
+
+                        $("#editProfileModal").modal("hide");
+
+                        loadProfile();
+
+                    },
+
+                    error: function(xhr) {
+
+                        Swal.fire({
+
+                            icon: "error",
+                            title: "Error",
+                            text: xhr.responseJSON?.message || "Something went wrong."
+
+                        });
+
+                    }
+
+                });
+
+            });
+
+        });
+
+        function loadProfile() {
+
+            $.ajax({
+
+                url: "/api/profile",
+                type: "GET",
+
+                success: function(student) {
+
+                    $("#studentId").text(student.id);
+                    $("#fullName").text(student.fullName);
+                    $("#email").text(student.email);
+                    $("#phone").text(student.phone);
+                    $("#gender").text(student.gender);
+                    $("#course").text(student.course);
+                    $("#dob").text(student.dob);
+                    $("#address").text(student.address);
+                    $("#createdAt").text(student.createdAt);
+
+                    $("#profileImage").attr(
+                        "src",
+                        "https://ui-avatars.com/api/?name=" +
+                        encodeURIComponent(student.fullName) +
+                        "&background=0d6efd&color=fff&size=150"
+                    );
+
+                    if (student.isActive) {
+
+                        $("#status")
+                            .removeClass("bg-danger")
+                            .addClass("bg-success")
+                            .text("Active");
+
+                    } else {
+
+                        $("#status")
+                            .removeClass("bg-success")
+                            .addClass("bg-danger")
+                            .text("Inactive");
+
+                    }
+
+                },
+
+                error: function() {
+
+                    Swal.fire({
+
+                        icon: "error",
+                        title: "Session Expired",
+                        text: "Please login again."
+
+                    }).then(function() {
+
+                        window.location.href = "/Home/Login";
+
+                    });
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}

@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white text-center py-4">
+
+                    <i class="bi bi-person-circle fs-1"></i>
+
+                    <h3 class="mt-2 mb-0">Student Login</h3>
+
+                    <small>Sign in to continue</small>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form id="loginForm">
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope-fill"></i>
+                                </span>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="Email"
+                                       placeholder="Enter your email">
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+
+                                <input type="password"
+                                       class="form-control"
+                                       id="Password"
+                                       placeholder="Enter your password">
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+
+                                <i class="bi bi-box-arrow-in-right"></i>
+
+                                Login
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+
+                        <span class="text-muted">
+                            Don't have an account?
+                        </span>
+
+                        <a asp-controller="Home"
+                           asp-action="Register"
+                           class="text-decoration-none fw-semibold">
+
+                            Register Here
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#loginForm").submit(function(e) {
+
+                e.preventDefault();
+
+                var login = {
+
+                    email: $("#Email").val(),
+                    password: $("#Password").val()
+
+                };
+
+                $.ajax({
+
+                    url: "/api/Login",
+
+                    type: "POST",
+
+                    contentType: "application/json",
+
+                    data: JSON.stringify(login),
+
+                    success: function(response) {
+                                
+                        console.log(response);
+                        Swal.fire({
+
+                            icon: "success",
+                            title: "Login Successful",
+                            text: response.message,
+                            timer: 1500,
+                            showConfirmButton: false
+
+                        }).then(function() {
+
+                            window.location.href = "/Home/Dashboard";
+
+                        });
+
+                    },
+
+                    error: function(xhr) {
+                                
+
+                        console.log(xhr)
+
+
+                        Swal.fire({
+
+                            icon: "error",
+                            title: "Login Failed",
+                            text: xhr.responseJSON?.message || "Invalid Email or Password"
+
+                        });
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+}
